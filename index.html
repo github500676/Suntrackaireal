@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SunTrack AI – Intelligent Solar for Maximum Energy Yield</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* === GLOBAL RESET === */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    /* === LAYOUT HELPERS === */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    @media (min-width: 768px) {
+      section {
+        padding: 96px 0;
+      }
+    }
+
+    /* === NAVBAR === */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 64px;
+      background: rgba(255,255,255,0.9);
+      border-bottom: 1px solid rgba(148,163,184,0.3);
+      backdrop-filter: blur(16px);
+      z-index: 50;
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: radial-gradient(circle at 25% 25%, #facc15, #f97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(234,179,8,0.8);
+      font-size: 16px;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 18px;
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -3px;
+      height: 2px;
+      background: #0ea5e9;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: #0f172a;
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .btn-nav {
+      font-size: 13px;
+      padding: 7px 18px;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+      .btn-nav { font-size: 14px; }
+    }
+
+    /* === BUTTONS === */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 20px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease,
+                  background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-primary {
+      background: #0f172a;
+      color: #fff;
+      box-shadow: 0 16px 32px rgba(15,23,42,0.35);
+    }
+
+    .btn-primary:hover {
+      background: #020617;
+      transform: translateY(-1px);
+    }
+
+    .btn-light {
+      background: #fff;
+      color: #0f172a;
+      box-shadow: 0 18px 30px rgba(15,23,42,0.25);
+    }
+
+    .btn-light:hover {
+      background: #e5f0ff;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(248,250,252,0.6);
+      color: #f9fafb;
+    }
+
+    .btn-outline:hover {
+      background: rgba(15,23,42,0.7);
+    }
+
+    /* === HERO === */
+    .hero {
+      position: relative;
+      padding-top: 96px; /* space for navbar */
+      padding-bottom: 72px;
+      color: #e5e7eb;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to bottom right, rgba(15,23,42,0.9), rgba(15,23,42,0.8), rgba(8,47,73,0.75)),
+        url("https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.95;
+      z-index: -1;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0,1.1fr);
+      gap: 40px;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      background: rgba(15,23,42,0.7);
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: 28px;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      max-width: 520px;
+      font-size: 14px;
+      color: #cbd5f5;
+    }
+
+    .hero-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-stats {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 26px;
+      font-size: 13px;
+    }
+
+    .hero-stats strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 2px;
+    }
+
+    .hero-panel {
+      border-radius: 24px;
+      background: rgba(15,23,42,0.7);
+      border: 1px solid rgba(148,163,184,0.4);
+      box-shadow: 0 26px 40px rgba(15,23,42,0.7);
+      padding: 16px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 12px;
+    }
+
+    .hero-card {
+      background: rgba(15,23,42,0.95);
+      border-radius: 18px;
+      padding: 10px 11px;
+    }
+
+    .hero-card-label {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .hero-card-main {
+      margin-top: 6px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .hero-card-main-small {
+      margin-top: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #4ade80;
+    }
+
+    .hero-card-sub {
+      margin-top: 4px;
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .hero-scroll {
+      margin-top: 26px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: #e5e7eb;
+    }
+
+    .hero-scroll-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      70% { transform: scale(1.7); opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding-top: 104px;
+        padding-bottom: 90px;
+      }
+
+      .hero-inner {
+        grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+        gap: 56px;
+        align-items: center;
+      }
+
+      .hero-title {
+        font-size: 40px;
+      }
+    }
+
+    /* === SECTIONS GENERIC === */
+    .section-header h2 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      max-width: 640px;
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .section-header.center {
+      text-align: center;
+    }
+
+    .section-header.center p {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (min-width: 768px) {
+      .section-header h2 { font-size: 32px; }
+    }
+
+    .cards-3 {
+      margin-top: 26px;
+      display: grid;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .cards-3 {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+      }
+    }
+
+    /* === PROBLEM CARDS === */
+    .problem-card {
+      background: #fff;
+      border-radius: 20px;
+      border: 1px solid #e2e8f0;
+      padding: 18px 18px 16px;
+      box-shadow: 0 14px 26px rgba(148,163,184,0.25);
+      font-size: 14px;
+    }
+
+    .problem-card h3 {
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    .problem-card p {
+      margin-top: 7px;
+      color: #64748b;
+    }
+
+    .step-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* === DARK SECTION (SOLUTION) === */
+    .section-dark {
+      position: relative;
+      color: #e5e7eb;
+      background: #020617;
+      overflow: hidden;
+    }
+
+    .section-dark::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to bottom right, rgba(15,23,42,0.96),rgba(15,23,42,0.9),rgba(15,23,42,0.96)),
+        url("https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.35;
+      z-index: -1;
+    }
+
+    .section-dark .section-header p {
+      color: #cbd5f5;
+    }
+
+    .solution-card {
+      background: rgba(15,23,42,0.9);
+      border-radius: 20px;
+      border: 1px solid rgba(148,163,184,0.6);
+      padding: 18px;
+      box-shadow: 0 18px 32px rgba(15,23,42,0.7);
+      font-size: 14px;
+    }
+
+    .solution-card p {
+      margin-top: 8px;
+      color: #e5e7eb;
+    }
+
+    .icon-pill {
+      width: 40px;
+      height: 40px;
+      border-radius: 16px;
+      background: rgba(14,165,233,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    /* === COMPONENTS SECTION === */
+    .two-col {
+      margin-top: 30px;
+      display: grid;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .two-col h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .two-col p {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .image-box {
+      border-radius: 24px;
+      overflow: hidden;
+      background: #cbd5f5;
+    }
+
+    @media (min-width: 768px) {
+      .two-col { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+
+    /* === WORKFLOW SECTION === */
+    .section-workflow {
+      background: #020617;
+      color: #e5e7eb;
+    }
+
+    .workflow-steps {
+      margin-top: 26px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .workflow-step {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0b1220;
+      border-radius: 16px;
+      padding: 9px 12px;
+      border: 1px solid #111827;
+      font-size: 14px;
+    }
+
+    .workflow-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .workflow-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .workflow-arrow {
+      font-size: 18px;
+      opacity: 0.8;
+    }
+
+    /* === IMPACT SECTION === */
+    .impact-grid {
+      margin-top: 28px;
+      display: grid;
+      gap: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .impact-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+    }
+
+    .impact-item {
+      font-size: 14px;
+    }
+
+    .impact-title { font-weight: 600; }
+
+    .impact-sub {
+      margin-top: 5px;
+      color: #64748b;
+    }
+
+    .impact-bar {
+      margin-top: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .impact-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: #0f172a;
+    }
+
+    .impact-value {
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* === CONTACT SECTION === */
+    .section-soft {
+      background: #f1f5f9;
+    }
+
+    .contact-form {
+      margin-top: 26px;
+      background: #fff;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 16px 28px rgba(148,163,184,0.3);
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      padding: 8px 11px;
+      font-size: 14px;
+      background: #f8fafc;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: #0ea5e9;
+      background: #fff;
+      box-shadow: 0 0 0 1px rgba(56,189,248,0.3);
+    }
+
+    .contact-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    @media (min-width: 640px) {
+      .contact-footer {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    /* === FOOTER === */
+    footer {
+      border-top: 1px solid #e2e8f0;
+      background: #fff;
+      font-size: 12px;
+      color: #64748b;
+      padding: 16px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+
+    /* === REVEAL ANIMATIONS === */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-slide {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal-slide.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .impact-fill.animate {
+      transition: width 1.1s ease-out;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <div class="logo-mark">☀️</div>
+        <span>SunTrack&nbsp;AI</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#problem">Problem</a>
+        <a href="#solution">Solution</a>
+        <a href="#components">Components</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#impact">Impact</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary btn-nav">Get in touch</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-bg"></div>
+      <div class="container hero-inner">
+        <div class="reveal">
+          <div class="hero-chip">Unlocking maximum solar performance</div>
+          <h1 class="hero-title">
+            SunTrack AI: Intelligent Solar for Maximum Energy Yield
+          </h1>
+          <p class="hero-sub">
+            Unlocking the full potential of solar energy through smart tracking and
+            self-cleaning technologies. Increase energy yield while reducing
+            maintenance and water consumption.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-light">Get in Touch</a>
+            <a href="#solution" class="btn btn-outline">Learn More</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <strong>18–25%</strong>
+              <span>Projected energy yield increase</span>
+            </div>
+            <div>
+              <strong>60–70%</strong>
+              <span>Water usage reduction for cleaning</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-panel reveal">
+          <div class="hero-grid">
+            <div class="hero-card">
+              <p class="hero-card-label">Live Panel Efficiency</p>
+              <p class="hero-card-main">93%</p>
+              <p class="hero-card-sub">+4.3% today vs baseline</p>
+            </div>
+            <div class="hero-card">
+              <p class="hero-card-label">AI Tracking Gain</p>
+              <p class="hero-card-main">+21%</p>
+              <p class="hero-card-sub">Compared to fixed tilt</p>
+            </div>
+            <div class="hero-card">
+              <p class="hero-card-label">Cleaning Status</p>
+              <p class="hero-card-main-small">No cleaning required</p>
+              <p class="hero-card-sub">Trigger at &lt; 90% efficiency</p>
+            </div>
+            <div class="hero-card">
+              <p class="hero-card-label">Water Saved</p>
+              <p class="hero-card-main">65%</p>
+              <p class="hero-card-sub">vs. scheduled cleaning</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll">
+        <span class="hero-scroll-dot"></span>
+        <span>Scroll to explore the system</span>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section id="problem">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>The Problem: Lost Potential in Solar Energy</h2>
+          <p>
+            Solar panels are a cornerstone of clean energy, yet their efficiency is
+            constantly challenged by environmental factors and suboptimal positioning.
+            This leads to significant energy loss and increased operational costs.
+          </p>
+        </div>
+        <div class="cards-3 reveal">
+          <article class="problem-card">
+            <div class="step-circle">1</div>
+            <h3>Up to 30% Efficiency Loss</h3>
+            <p>
+              Dust accumulation and incorrect sun angles drastically reduce solar
+              panel energy output.
+            </p>
+          </article>
+          <article class="problem-card">
+            <div class="step-circle">2</div>
+            <h3>Inefficient Tracking</h3>
+            <p>
+              Traditional solar trackers often rely on fixed schedules, failing to
+              adapt to real-time solar variations.
+            </p>
+          </article>
+          <article class="problem-card">
+            <div class="step-circle">3</div>
+            <h3>Wasteful Cleaning</h3>
+            <p>
+              Manual and scheduled cleaning consumes excessive water and labor,
+              negating sustainability efforts.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUTION -->
+    <section class="section-dark" id="solution">
+      <div class="container">
+        <div class="section-header center reveal">
+          <h2>Our Solution: SunTrack AI – Integrated Smart System</h2>
+          <p>
+            SunTrack AI is an innovative, integrated system engineered to overcome
+            the challenges of solar panel efficiency. We combine advanced AI with
+            smart mechanisms to ensure your solar investment delivers maximum returns.
+          </p>
+        </div>
+        <div class="cards-3 reveal">
+          <article class="solution-card">
+            <div class="icon-pill">⚙️</div>
+            <h3>AI-Powered Tracker</h3>
+            <p>Real-time optimization of panel angles for peak sun capture.</p>
+          </article>
+          <article class="solution-card">
+            <div class="icon-pill">💧</div>
+            <h3>Efficiency-Triggered Cleaner</h3>
+            <p>Micro-cleaning only when needed, conserving resources.</p>
+          </article>
+          <article class="solution-card">
+            <div class="icon-pill">📊</div>
+            <h3>Intuitive Web Dashboard</h3>
+            <p>Comprehensive monitoring and control from any device.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPONENTS -->
+    <section id="components">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>The SunTrack AI Components in Detail</h2>
+        </div>
+
+        <div class="two-col reveal">
+          <div>
+            <h3>1. AI-Powered Tracker</h3>
+            <p>
+              Our intelligent tracker goes beyond fixed schedules. Utilizing real-time
+              solar position data, it precisely adjusts panel angles every 5–10
+              minutes.
+            </p>
+            <p>
+              This dynamic adaptation ensures optimal sun capture throughout the day,
+              significantly boosting energy generation.
+            </p>
+          </div>
+          <div class="image-box">
+            <img
+              src="https://images.unsplash.com/photo-1511207538754-e8555f2bc187?auto=format&fit=crop&w=1400&q=80"
+              alt="Solar panels tracking the sun">
+          </div>
+        </div>
+
+        <div class="two-col reveal">
+          <div class="image-box">
+            <img
+              src="https://images.unsplash.com/photo-1518300670681-45e46ec08b1c?auto=format&fit=crop&w=1400&q=80"
+              alt="Robotic arm cleaning solar panels">
+          </div>
+          <div>
+            <h3>2. Efficiency-Triggered Cleaner</h3>
+            <p>
+              SunTrack AI conserves water and energy by activating micro-cleaning only
+              when necessary. Our system continuously monitors live power output.
+            </p>
+            <p>
+              Cleaning cycles are initiated exclusively when efficiency drops below
+              90% due to dust or debris accumulation.
+            </p>
+          </div>
+        </div>
+
+        <div class="two-col reveal">
+          <div>
+            <h3>3. Comprehensive Web Dashboard</h3>
+            <p>
+              Gain complete control and insight into your solar array with our
+              intuitive web dashboard. Accessible from any browser or smartphone, it
+              provides real-time monitoring of critical metrics and forecasts.
+            </p>
+            <p>
+              The dashboard displays live panel angles, efficiency levels, cleaning
+              status, and energy forecasts so you can optimize performance easily.
+            </p>
+          </div>
+          <div class="image-box">
+            <img
+              src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1400&q=80"
+              alt="Analytics dashboard screen">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKFLOW -->
+    <section class="section-workflow" id="workflow">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>SunTrack AI Workflow: From Sun to Data</h2>
+          <p>
+            This integrated workflow ensures seamless operation, optimizing energy
+            capture, reducing maintenance, and providing actionable insights for solar
+            asset owners and operators.
+          </p>
+        </div>
+        <div class="workflow-steps">
+          <div class="workflow-step reveal-slide">
+            <div class="workflow-label">
+              <div class="workflow-num">1</div>
+              <span>Sun</span>
+            </div>
+            <div class="workflow-arrow">➜</div>
+          </div>
+          <div class="workflow-step reveal-slide">
+            <div class="workflow-label">
+              <div class="workflow-num">2</div>
+              <span>AI Tracker</span>
+            </div>
+            <div class="workflow-arrow">➜</div>
+          </div>
+          <div class="workflow-step reveal-slide">
+            <div class="workflow-label">
+              <div class="workflow-num">3</div>
+              <span>Panel</span>
+            </div>
+            <div class="workflow-arrow">➜</div>
+          </div>
+          <div class="workflow-step reveal-slide">
+            <div class="workflow-label">
+              <div class="workflow-num">4</div>
+              <span>Efficiency Sensor</span>
+            </div>
+            <div class="workflow-arrow">➜</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section id="impact">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Projected Impact: Unlocking Superior Solar Performance</h2>
+          <p>
+            Based on extensive simulations and industry data, SunTrack AI demonstrates
+            a significant improvement over traditional solar installations across key
+            performance indicators.
+          </p>
+        </div>
+        <div class="impact-grid reveal">
+          <div class="impact-item">
+            <p class="impact-title">Energy Yield Increase</p>
+            <p class="impact-sub">
+              Significant boost compared to fixed solar panels.
+            </p>
+            <div class="impact-bar">
+              <div class="impact-fill" data-fill="40"></div>
+            </div>
+            <p class="impact-value">18–25%</p>
+          </div>
+          <div class="impact-item">
+            <p class="impact-title">Water Usage Reduction</p>
+            <p class="impact-sub">
+              Substantial reduction versus time-based cleaning schedules.
+            </p>
+            <div class="impact-bar">
+              <div class="impact-fill" data-fill="70"></div>
+            </div>
+            <p class="impact-value">60–70%</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section-soft" id="contact">
+      <div class="container">
+        <div class="section-header center reveal">
+          <h2>Ready to unlock the full potential of your solar assets?</h2>
+          <p>
+            Share a few details about your solar installation and our team will follow
+            up with a tailored performance projection and deployment plan for
+            SunTrack AI.
+          </p>
+        </div>
+        <form class="contact-form reveal">
+          <input type="text" placeholder="Name" />
+          <input type="email" placeholder="Work email" />
+          <input type="text" placeholder="Company / Project name" />
+          <input type="text" placeholder="Approx. plant capacity (MW)" />
+          <textarea rows="4"
+            placeholder="Tell us about your solar project and current challenges."></textarea>
+          <div class="contact-footer">
+            <button type="submit" class="btn btn-primary">
+              Request a demo
+            </button>
+            <p>We respond within 2 business days. No spam, ever.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> SunTrack AI. All rights reserved.</p>
+      <p>Privacy · Terms</p>
+    </div>
+  </footer>
+
+  <!-- SIMPLE JS FOR ANIMATIONS + YEAR -->
+  <script>
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Smooth scroll for nav links (works in older browsers too)
+    document.querySelectorAll('.nav-links a, a.btn-nav, .hero-actions a').forEach(function(link) {
+      link.addEventListener("click", function (e) {
+        const href = this.getAttribute("href");
+        if (href && href.startsWith("#")) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      });
+    });
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll(".reveal, .reveal-slide");
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    reveals.forEach(function(el) { observer.observe(el); });
+
+    // Animate impact bars
+    const bars = document.querySelectorAll(".impact-fill");
+    const barObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const width = el.getAttribute("data-fill") || "0";
+          el.classList.add("animate");
+          el.style.width = width + "%";
+          barObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    bars.forEach(function(bar) { barObserver.observe(bar); });
+  </script>
+</body>
+</html>
